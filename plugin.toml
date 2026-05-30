@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-institutions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex institutions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-institutions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.institution/list",
+  "openalex.institution/get",
+  "openalex.institution/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.institution"]
+
+[[env]]
+key = "OPENALEX_INSTITUTION_SEARCH"
+description = "Optional OpenAlex institution search query. Defaults to Stanford University."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_FILTER"
+description = "Optional OpenAlex institutions filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_SORT"
+description = "Optional OpenAlex institutions sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_LOCAL_QUERY"
+description = "Optional local text query applied to institutions after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_LIMIT"
+description = "Optional maximum institution count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
